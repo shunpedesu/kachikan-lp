@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style><script>window.__resources = {};</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カチカン｜全く新しい家計簿アプリ</title>
+<meta name="description" content="本当に大事なのは「いくら使ったか」ではなく「大切なものにいくら使えたか」。カチカンは、支出を価値観と気持ちで眺める、全く新しい家計簿アプリです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カチカン｜全く新しい家計簿アプリ">
+<meta property="og:description" content="本当に大事なのは「いくら使ったか」ではなく「大切なものにいくら使えたか」。カチカンは、支出を価値観と気持ちで眺める、全く新しい家計簿アプリです。">
+<meta property="og:image" content="ogp-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="カチカン｜全く新しい家計簿アプリ">
+<meta name="twitter:description" content="本当に大事なのは「いくら使ったか」ではなく「大切なものにいくら使えたか」。カチカンは、支出を価値観と気持ちで眺める、全く新しい家計簿アプリです。">
+<meta name="twitter:image" content="ogp-image.png">
+
+<style>x-dc{display:none!important}</style><style id="__dc-atomics">.fx{display:flex}.col{display:flex;flex-direction:column}.grid{display:grid}.ac{align-items:center}.jc{justify-content:center}.jb{justify-content:space-between}.f1{flex:1}.noshrink{flex-shrink:0}.wrap{flex-wrap:wrap}.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}.fw8{font-weight:800}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.fs15{font-size:15px}.fs16{font-size:16px}.fs20{font-size:20px}.fs22{font-size:22px}.upper{text-transform:uppercase}.tc{text-align:center}.nowrap{white-space:nowrap}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}.m0{margin:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.posrel{position:relative}.posabs{position:absolute}.round{border-radius:50%}.ohide{overflow:hidden}.bbox{box-sizing:border-box}.pointer{cursor:pointer}.w100{width:100%}.b0{border:none}</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com/" data-dc-tpl="1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"><style data-dc-tpl="3">
+    @keyframes kkFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
+    body { margin: 0; }
+  </style><style>
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+@media (max-width: 860px) {
+  [style*="grid-template-columns: repeat("] { grid-template-columns: 1fr !important; }
+  [style*="font-size: 64px"] { font-size: 38px !important; }
+  [style*="height: 460px"] { height: 360px !important; }
+  [data-dc-tpl="15"] { display: none !important; }
+  [data-dc-tpl="22"] { display: inline-flex !important; }
+}
+</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="index"><div data-dc-tpl="4" style="--ink: #262019; --muted: #746a5c; --line: #e3dbcb; --paper: #faf7f1; --panel: #ffffff; --soil: #9c7b56; --health: #6fae93; --space: #7d93b5; --learn: #5f86ae; --connect: #cf7a4e; --experience: #cf9c3f; --spark: #cf7f93; font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif; color: var(--ink); background: var(--paper);">
+
+  <header data-dc-tpl="5" style="position: fixed; inset: 0px 0px auto; z-index: 30; height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0px clamp(18px, 5vw, 56px); background: rgba(250, 247, 241, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);">
+    <a data-dc-tpl="6" href="#top" style="display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16px; color: var(--ink); text-decoration: none;">
+      <svg data-dc-tpl="7" viewBox="0 0 40 40" width="28" height="28">
+        <circle data-dc-tpl="8" cx="20" cy="9" r="5.5" fill="var(--soil)"></circle>
+        <circle data-dc-tpl="9" cx="28.6" cy="13.1" r="4.5" fill="var(--health)"></circle>
+        <circle data-dc-tpl="10" cx="30.7" cy="22.5" r="5" fill="var(--space)"></circle>
+        <circle data-dc-tpl="11" cx="24.8" cy="29.9" r="4" fill="var(--learn)"></circle>
+        <circle data-dc-tpl="12" cx="15.2" cy="29.9" r="5.5" fill="var(--connect)"></circle>
+        <circle data-dc-tpl="13" cx="9.3" cy="22.5" r="4.5" fill="var(--experience)"></circle>
+        <circle data-dc-tpl="14" cx="11.4" cy="13.1" r="4" fill="var(--spark)"></circle>
+      </svg>
+      カチカン
+    </a>
+    <nav data-dc-tpl="15" style="display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); color: var(--muted); font-size: 13.5px; font-weight: 700;">
+      <a data-dc-tpl="16" href="#showcase" style="color: inherit; text-decoration: none;">画面イメージ</a>
+      <a data-dc-tpl="17" href="#why" style="color: inherit; text-decoration: none;">悩み</a>
+      <a data-dc-tpl="18" href="#how" style="color: inherit; text-decoration: none;">使い方</a>
+      <a data-dc-tpl="19" href="#values" style="color: inherit; text-decoration: none;">価値観</a>
+      <a data-dc-tpl="20" href="#review" style="color: inherit; text-decoration: none;">月末レビュー</a>
+      <a data-dc-tpl="21" href="#waitlist" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0px 16px; border-radius: 8px; background: var(--ink); color: rgb(255, 255, 255); font-weight: 800; text-decoration: none; white-space: nowrap;">先行登録</a>
+    </nav>
+    <a data-dc-tpl="22" href="#waitlist" style="display: none; min-height: 38px; align-items: center; padding: 0px 14px; border-radius: 8px; background: var(--ink); color: rgb(255, 255, 255); font-weight: 800; font-size: 13px; text-decoration: none;">先行登録</a>
+  </header>
+
+  
+
+  <main data-dc-tpl="27" id="top" style="padding-top: 66px;">
+
+    <section data-dc-tpl="28" style="min-height: 96vh; position: relative; overflow: hidden; display: flex; align-items: center; padding: 88px clamp(18px, 5vw, 72px) 40px; background: radial-gradient(circle at 50% 0%, rgba(207, 127, 147, 0.16), transparent 42%), radial-gradient(circle at 85% 70%, rgba(111, 174, 147, 0.14), transparent 32%), linear-gradient(rgb(251, 250, 247) 0%, rgb(238, 243, 238) 58%, rgb(247, 241, 232) 100%);">
+      <div data-dc-tpl="29" style="width: min(920px, 100%); margin: 0px auto; text-align: center;">
+        <div data-dc-tpl="30" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.7); color: var(--muted); font-size: 12.5px; font-weight: 800; margin-bottom: 22px;">
+          <span data-dc-tpl="31" style="width: 7px; height: 7px; border-radius: 50%; background: var(--spark);"></span>
+          近日公開・事前登録受付中
+        </div>
+        <div data-dc-tpl="32" style="color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: 0.09em; margin-bottom: 16px;">A NEW KIND OF MONEY JOURNAL</div>
+        <h1 data-dc-tpl="33" style="margin: 0px auto; font-family: &quot;Shippori Mincho&quot;, serif; font-weight: 800; font-size: 64px; line-height: 1.32; max-width: 800px;">全く新しい家計簿アプリ</h1>
+        <p data-dc-tpl="34" style="margin: 26px auto 0px; max-width: 620px; font-size: 20px; line-height: 1.95; color: rgb(77, 70, 61); font-weight: 500;">
+          本当に大事なのは、<strong data-dc-tpl="35" style="font-weight: 800; color: var(--ink);">「いくら使ったか」ではなく「大切なものにいくら使えたか」</strong>です。カチカンは、お金の流れから自分の価値観を見つける家計簿です。
+        </p>
+        <div data-dc-tpl="36" style="margin-top: 32px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a data-dc-tpl="37" href="#waitlist" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0px 28px; border-radius: 10px; background: var(--ink); color: rgb(255, 255, 255); font-weight: 900; font-size: 16px; text-decoration: none;">無料で事前登録する</a>
+          <a data-dc-tpl="38" href="#showcase" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0px 22px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.7); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none;">画面イメージを見る</a>
+        </div>
+        <div data-dc-tpl="39" style="margin-top: 18px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; font-weight: 700;">
+          <span data-dc-tpl="40">登録無料</span><span data-dc-tpl="41">・</span><span data-dc-tpl="42">リリースをいちばんにお知らせ</span><span data-dc-tpl="43">・</span><span data-dc-tpl="44">スパムなし</span>
+        </div>
+
+        <div data-dc-tpl="45" style="position: relative; height: 460px; margin-top: 46px; display: grid; place-items: center; opacity: 1; transform: translateY(0px);">
+          <div data-dc-tpl="46" style="position: absolute; width: 300px; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 20px 46px; transform: translateX(-116px) rotate(-6deg); overflow: hidden; animation: 7s ease-in-out 0s infinite normal none running kkFloat;">
+            <div data-dc-tpl="47" style="padding: 18px; min-height: 380px; text-align: left;">
+              <div data-dc-tpl="48" style="font-size: 11px; color: var(--muted); font-weight: 800;">月末レビュー・2026年7月</div>
+              <div data-dc-tpl="49" style="margin-top: 10px; font-size: 15px; font-weight: 900; line-height: 1.4;">7月は「余白」がいちばん濃い月でした。</div>
+              <div data-dc-tpl="50" style="margin: 18px auto; width: 150px; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--space) 0deg 112deg, var(--soil) 112deg 198deg, var(--learn) 198deg 256deg, var(--connect) 256deg 360deg); box-shadow: rgba(60, 50, 42, 0.16) 0px 14px 30px;"></div>
+            </div>
+          </div>
+          <div data-dc-tpl="51" style="position: relative; width: 316px; border-radius: 36px; border: 10px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.22) 0px 26px 60px; z-index: 1; overflow: hidden; animation: 8s ease-in-out 0.4s infinite normal none running kkFloat;">
+            <div data-dc-tpl="52" style="padding: 20px; min-height: 400px; text-align: left;">
+              <div data-dc-tpl="53" style="display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 800;"><span data-dc-tpl="54">カチカン</span><span data-dc-tpl="55">7月</span></div>
+              <div data-dc-tpl="56" style="margin-top: 16px; font-size: 19px; font-weight: 900; line-height: 1.4;">今月は「土台」と「余白」にお金が流れています。</div>
+              <div data-dc-tpl="57" style="margin: 20px auto; width: 176px; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--soil) 0deg 98deg, var(--health) 98deg 146deg, var(--space) 146deg 205deg, var(--learn) 205deg 247deg, var(--connect) 247deg 291deg, var(--experience) 291deg 325deg, var(--spark) 325deg 360deg); box-shadow: rgba(60, 50, 42, 0.18) 0px 18px 40px;"></div>
+            </div>
+          </div>
+        </div>
+        <div data-dc-tpl="58" style="padding-top: 22px; color: var(--muted); font-size: 12.5px; font-weight: 700;">↓ 家計簿が続かない理由へ</div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="59" id="showcase" style="padding: clamp(72px, 9vw, 124px) clamp(18px, 5vw, 72px); background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(238, 243, 238, 0.5));">
+      <div data-dc-tpl="60" style="width: min(1240px, 100%); margin: 0px auto; opacity: 1; transform: translateY(0px);">
+        <h2 data-dc-tpl="61" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800; text-align: center;">実際の画面イメージ。</h2>
+        <p data-dc-tpl="62" style="margin: 18px auto 0px; max-width: 640px; text-align: center; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">記録して、価値観で眺めて、月末に受け取る。カチカンの世界観が伝わる4つの画面です。</p>
+
+        <div data-dc-tpl="63" style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 22px; margin-top: 48px; align-items: start;">
+
+          <div data-dc-tpl="64" style="display: grid; gap: 16px;">
+            <div data-dc-tpl="65" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+              <h3 data-dc-tpl="66" style="margin: 0px; font-size: 23px; line-height: 1.4; font-weight: 900;">その支出、<br data-dc-tpl="67"><span data-dc-tpl="68" style="color: var(--connect);">意味も残せてる？</span></h3>
+              <span data-dc-tpl="69" style="color: var(--health); font-size: 22px; line-height: 1; margin-top: 2px;">✓</span>
+            </div>
+            <p data-dc-tpl="70" style="margin: 0px; color: var(--muted); font-size: 13.5px; line-height: 1.7;">金額だけじゃない。価値観と気持ちも、一行で一緒に。</p>
+            <div data-dc-tpl="71" style="width: 100%; max-width: 270px; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 22px 50px; overflow: hidden;">
+              <div data-dc-tpl="72" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0px; font-size: 12px; font-weight: 800;">
+                <span data-dc-tpl="73">14:07</span>
+                <span data-dc-tpl="74" style="display: flex; gap: 3px; align-items: flex-end;"><span data-dc-tpl="75" style="width: 3px; height: 6px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="76" style="width: 3px; height: 8px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="77" style="width: 3px; height: 10px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="78" style="width: 15px; height: 9px; border: 1.4px solid var(--ink); border-radius: 2px; margin-left: 3px;"></span></span>
+              </div>
+              <div data-dc-tpl="79" style="padding: 16px 18px 20px; min-height: 400px;">
+                <div data-dc-tpl="80" style="font-size: 11px; color: var(--muted); font-weight: 800;">記録する</div>
+                <div data-dc-tpl="81" style="margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 253, 248); padding: 12px; font-size: 13px; color: rgb(77, 70, 61);">カフェ 780 余白 よかった</div>
+                <div data-dc-tpl="82" style="margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+                  <span data-dc-tpl="83" style="border: 1px solid var(--space); background: rgb(238, 242, 245); color: var(--ink); border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 800;">余白</span>
+                  <span data-dc-tpl="84" style="border: 1px solid var(--line); background: rgb(255, 255, 255); color: var(--muted); border-radius: 8px; padding: 6px 9px; font-size: 11.5px;">土台</span>
+                  <span data-dc-tpl="85" style="border: 1px solid var(--line); background: rgb(255, 255, 255); color: var(--muted); border-radius: 8px; padding: 6px 9px; font-size: 11.5px;">学び</span>
+                </div>
+                <div data-dc-tpl="86" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                  <span data-dc-tpl="87" style="border: 1px solid var(--space); background: rgb(238, 243, 239); border-radius: 8px; min-height: 34px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800;">よかった</span>
+                  <span data-dc-tpl="88" style="border: 1px solid var(--line); background: rgb(255, 255, 255); color: var(--muted); border-radius: 8px; min-height: 34px; display: grid; place-items: center; font-size: 11.5px;">まあまあ</span>
+                  <span data-dc-tpl="89" style="border: 1px solid var(--line); background: rgb(255, 255, 255); color: var(--muted); border-radius: 8px; min-height: 34px; display: grid; place-items: center; font-size: 11.5px;">違ったかも</span>
+                </div>
+                <div data-dc-tpl="90" style="margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; border-left: 2px solid rgb(238, 231, 220); padding-left: 10px;">静かに考えごとが進んだ。</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-dc-tpl="91" style="display: grid; gap: 16px;">
+            <div data-dc-tpl="92" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+              <h3 data-dc-tpl="93" style="margin: 0px; font-size: 23px; line-height: 1.4; font-weight: 900;">その支出、<br data-dc-tpl="94"><span data-dc-tpl="95" style="color: var(--spark);">後ろめたいまま？</span></h3>
+              <span data-dc-tpl="96" style="color: var(--health); font-size: 22px; line-height: 1; margin-top: 2px;">✓</span>
+            </div>
+            <p data-dc-tpl="97" style="margin: 0px; color: var(--muted); font-size: 13.5px; line-height: 1.7;">見返すたび反省するのではなく、「よかった」を確かめる。</p>
+            <div data-dc-tpl="98" style="width: 100%; max-width: 270px; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 22px 50px; overflow: hidden;">
+              <div data-dc-tpl="99" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0px; font-size: 12px; font-weight: 800;">
+                <span data-dc-tpl="100">14:07</span>
+                <span data-dc-tpl="101" style="display: flex; gap: 3px; align-items: flex-end;"><span data-dc-tpl="102" style="width: 3px; height: 6px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="103" style="width: 3px; height: 8px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="104" style="width: 3px; height: 10px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="105" style="width: 15px; height: 9px; border: 1.4px solid var(--ink); border-radius: 2px; margin-left: 3px;"></span></span>
+              </div>
+              <div data-dc-tpl="106" style="padding: 16px 18px 20px; min-height: 400px; display: grid; gap: 10px;">
+                <div data-dc-tpl="107" style="font-size: 11px; color: var(--muted); font-weight: 800; margin-bottom: 2px;">今月の記録</div>
+
+                <div data-dc-tpl="108" style="position: relative; border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 255, 255); padding: 11px 11px 11px 15px; overflow: hidden;">
+                  <div data-dc-tpl="109" style="position: absolute; inset: 0px auto 0px 0px; width: 4px; background: var(--space);"></div>
+                  <div data-dc-tpl="110" style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800;"><span data-dc-tpl="111">朝のカフェ</span><span data-dc-tpl="112">¥780</span></div>
+                  <div data-dc-tpl="113" style="margin-top: 4px; display: flex; gap: 5px;"><span data-dc-tpl="114" style="border-radius: 999px; background: rgb(238, 242, 245); color: var(--ink); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">余白</span><span data-dc-tpl="115" style="border-radius: 999px; background: rgb(238, 243, 239); color: rgb(47, 92, 61); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">よかった</span></div>
+                </div>
+
+                <div data-dc-tpl="116" style="position: relative; border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 255, 255); padding: 11px 11px 11px 15px; overflow: hidden;">
+                  <div data-dc-tpl="117" style="position: absolute; inset: 0px auto 0px 0px; width: 4px; background: var(--soil);"></div>
+                  <div data-dc-tpl="118" style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800;"><span data-dc-tpl="119">スーパーの食材</span><span data-dc-tpl="120">¥2,380</span></div>
+                  <div data-dc-tpl="121" style="margin-top: 4px; display: flex; gap: 5px;"><span data-dc-tpl="122" style="border-radius: 999px; background: rgb(243, 237, 228); color: var(--ink); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">土台</span><span data-dc-tpl="123" style="border-radius: 999px; background: rgb(238, 243, 239); color: rgb(47, 92, 61); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">よかった</span></div>
+                </div>
+
+                <div data-dc-tpl="124" style="position: relative; border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 255, 255); padding: 11px 11px 11px 15px; overflow: hidden;">
+                  <div data-dc-tpl="125" style="position: absolute; inset: 0px auto 0px 0px; width: 4px; background: var(--connect);"></div>
+                  <div data-dc-tpl="126" style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800;"><span data-dc-tpl="127">飲み会</span><span data-dc-tpl="128">¥3,200</span></div>
+                  <div data-dc-tpl="129" style="margin-top: 4px; display: flex; gap: 5px;"><span data-dc-tpl="130" style="border-radius: 999px; background: rgb(251, 240, 233); color: var(--ink); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">つながり</span><span data-dc-tpl="131" style="border-radius: 999px; background: rgb(246, 239, 226); color: rgb(122, 92, 34); font-size: 10.5px; font-weight: 800; padding: 2px 7px;">まあまあ</span></div>
+                </div>
+
+                <div data-dc-tpl="132" style="margin-top: 2px; color: var(--muted); font-size: 11.5px; line-height: 1.6;">「違ったかも」は月に数えるほど。責めずに、確かめるだけ。</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-dc-tpl="133" style="display: grid; gap: 16px;">
+            <div data-dc-tpl="134" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+              <h3 data-dc-tpl="135" style="margin: 0px; font-size: 23px; line-height: 1.4; font-weight: 900;">家計簿、<br data-dc-tpl="136"><span data-dc-tpl="137" style="color: var(--learn);">カテゴリで終わってない？</span></h3>
+              <span data-dc-tpl="138" style="color: var(--health); font-size: 22px; line-height: 1; margin-top: 2px;">✓</span>
+            </div>
+            <p data-dc-tpl="139" style="margin: 0px; color: var(--muted); font-size: 13.5px; line-height: 1.7;">カチカンは、価値観で見る。円グラフで一目瞭然。</p>
+            <div data-dc-tpl="140" style="width: 100%; max-width: 270px; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 22px 50px; overflow: hidden;">
+              <div data-dc-tpl="141" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0px; font-size: 12px; font-weight: 800;">
+                <span data-dc-tpl="142">14:07</span>
+                <span data-dc-tpl="143" style="display: flex; gap: 3px; align-items: flex-end;"><span data-dc-tpl="144" style="width: 3px; height: 6px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="145" style="width: 3px; height: 8px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="146" style="width: 3px; height: 10px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="147" style="width: 15px; height: 9px; border: 1.4px solid var(--ink); border-radius: 2px; margin-left: 3px;"></span></span>
+              </div>
+              <div data-dc-tpl="148" style="padding: 16px 18px 20px; min-height: 400px;">
+                <div data-dc-tpl="149" style="display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 800;"><span data-dc-tpl="150">カチカン</span><span data-dc-tpl="151">7月</span></div>
+                <div data-dc-tpl="152" style="margin-top: 12px; font-size: 15px; font-weight: 900; line-height: 1.4;">今月は「土台」と「余白」に流れています。</div>
+                <div data-dc-tpl="153" style="margin: 16px auto; width: 158px; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--soil) 0deg 98deg, var(--health) 98deg 146deg, var(--space) 146deg 205deg, var(--learn) 205deg 247deg, var(--connect) 247deg 291deg, var(--experience) 291deg 325deg, var(--spark) 325deg 360deg); box-shadow: rgba(60, 50, 42, 0.16) 0px 14px 30px;"></div>
+                <div data-dc-tpl="154" style="display: grid; gap: 7px;">
+                  <div data-dc-tpl="155" style="display: grid; grid-template-columns: 60px 1fr 30px; gap: 6px; align-items: center; font-size: 11.5px;"><span data-dc-tpl="156" style="font-weight: 800;">土台</span><div data-dc-tpl="157" style="height: 6px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="158" style="width: 27%; height: 100%; border-radius: 999px; background: var(--soil);"></div></div><span data-dc-tpl="159" style="color: var(--muted); text-align: right;">27%</span></div>
+                  <div data-dc-tpl="160" style="display: grid; grid-template-columns: 60px 1fr 30px; gap: 6px; align-items: center; font-size: 11.5px;"><span data-dc-tpl="161" style="font-weight: 800;">余白</span><div data-dc-tpl="162" style="height: 6px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="163" style="width: 18%; height: 100%; border-radius: 999px; background: var(--space);"></div></div><span data-dc-tpl="164" style="color: var(--muted); text-align: right;">18%</span></div>
+                  <div data-dc-tpl="165" style="display: grid; grid-template-columns: 60px 1fr 30px; gap: 6px; align-items: center; font-size: 11.5px;"><span data-dc-tpl="166" style="font-weight: 800;">学び</span><div data-dc-tpl="167" style="height: 6px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="168" style="width: 15%; height: 100%; border-radius: 999px; background: var(--learn);"></div></div><span data-dc-tpl="169" style="color: var(--muted); text-align: right;">15%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-dc-tpl="170" style="display: grid; gap: 16px;">
+            <div data-dc-tpl="171" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+              <h3 data-dc-tpl="172" style="margin: 0px; font-size: 23px; line-height: 1.4; font-weight: 900;">今月は、<br data-dc-tpl="173"><span data-dc-tpl="174" style="color: var(--soil);">何を大切にできた？</span></h3>
+              <span data-dc-tpl="175" style="color: var(--health); font-size: 22px; line-height: 1; margin-top: 2px;">✓</span>
+            </div>
+            <p data-dc-tpl="176" style="margin: 0px; color: var(--muted); font-size: 13.5px; line-height: 1.7;">前月比較と、静かな月末レターが届く。</p>
+            <div data-dc-tpl="177" style="width: 100%; max-width: 270px; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 22px 50px; overflow: hidden;">
+              <div data-dc-tpl="178" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0px; font-size: 12px; font-weight: 800;">
+                <span data-dc-tpl="179">14:07</span>
+                <span data-dc-tpl="180" style="display: flex; gap: 3px; align-items: flex-end;"><span data-dc-tpl="181" style="width: 3px; height: 6px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="182" style="width: 3px; height: 8px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="183" style="width: 3px; height: 10px; background: var(--ink); border-radius: 1px;"></span><span data-dc-tpl="184" style="width: 15px; height: 9px; border: 1.4px solid var(--ink); border-radius: 2px; margin-left: 3px;"></span></span>
+              </div>
+              <div data-dc-tpl="185" style="padding: 16px 18px 20px; min-height: 400px;">
+                <div data-dc-tpl="186" style="font-size: 11px; color: var(--muted); font-weight: 800;">月末レビュー・7月</div>
+                <div data-dc-tpl="187" style="margin-top: 12px; font-size: 15px; font-weight: 900; line-height: 1.4;">7月は「余白」がいちばん濃い月でした。</div>
+                <div data-dc-tpl="188" style="margin: 16px auto; width: 148px; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--space) 0deg 112deg, var(--soil) 112deg 198deg, var(--learn) 198deg 256deg, var(--connect) 256deg 360deg); box-shadow: rgba(60, 50, 42, 0.16) 0px 14px 30px;"></div>
+                <div data-dc-tpl="189" style="margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 253, 248); padding: 12px; color: rgb(77, 70, 61); font-size: 11.5px; line-height: 1.8;">忙しさの中でも、少し立ち止まる時間にお金を置いていたようです。来月は、どんな価値観にお金を置きたいですか。</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="190" id="why" style="padding: clamp(72px, 9vw, 124px) clamp(18px, 5vw, 72px);">
+      <div data-dc-tpl="191" style="width: min(1080px, 100%); margin: 0px auto;">
+        <h2 data-dc-tpl="192" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">家計簿はつけている。<br data-dc-tpl="193">でも、自分のことは何もわかっていない。</h2>
+        <p data-dc-tpl="194" style="margin: 18px 0px 0px; max-width: 720px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">「今月いくら使ったか」は毎月わかる。でも「その支出が、自分にとって良かったのか」は、いつまでもわからないまま。カチカンは、金額の先にある「意味」を見えるようにする家計簿です。</p>
+        <div data-dc-tpl="195" style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 14px; margin-top: 36px;">
+          <div data-dc-tpl="196" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.75); padding: 22px; min-height: 150px; display: grid; align-content: start; gap: 12px;">
+            <strong data-dc-tpl="197" style="font-size: 17px; line-height: 1.5;">反省ばかりになる</strong>
+            <p data-dc-tpl="198" style="margin: 0px; color: var(--muted); line-height: 1.75; font-size: 14px;">支出を見るたびに、また使ってしまったと思ってしまう。</p>
+          </div>
+          <div data-dc-tpl="199" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.75); padding: 22px; min-height: 150px; display: grid; align-content: start; gap: 12px;">
+            <strong data-dc-tpl="200" style="font-size: 17px; line-height: 1.5;">必要な支出まで苦しい</strong>
+            <p data-dc-tpl="201" style="margin: 0px; color: var(--muted); line-height: 1.75; font-size: 14px;">食費や日用品まで、どこか後ろめたく感じてしまう。</p>
+          </div>
+          <div data-dc-tpl="202" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.75); padding: 22px; min-height: 150px; display: grid; align-content: start; gap: 12px;">
+            <strong data-dc-tpl="203" style="font-size: 17px; line-height: 1.5;">満たされた支出が残らない</strong>
+            <p data-dc-tpl="204" style="margin: 0px; color: var(--muted); line-height: 1.75; font-size: 14px;">カフェ、本、旅行、推し活。金額だけでは意味が残らない。</p>
+          </div>
+          <div data-dc-tpl="205" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.75); padding: 22px; min-height: 150px; display: grid; align-content: start; gap: 12px;">
+            <strong data-dc-tpl="206" style="font-size: 17px; line-height: 1.5;">節約だけでは続かない</strong>
+            <p data-dc-tpl="207" style="margin: 0px; color: var(--muted); line-height: 1.75; font-size: 14px;">お金を減らすことだけを目的にすると、暮らしが味気なくなる。</p>
+          </div>
+        </div>
+        <p data-dc-tpl="208" style="margin: 32px 0px 0px; max-width: 720px; color: rgb(77, 70, 61); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.9; font-weight: 700; border-left: 3px solid var(--spark); padding-left: 20px;">
+          カチカンは、その「わからないまま」に答えます。支出のたびに価値観と気持ちを添えることで、金額の裏にある納得感を、あとから受け取れるようにしました。
+        </p>
+      </div>
+    </section>
+
+    <section data-dc-tpl="209" style="padding: 0px clamp(18px, 5vw, 72px) clamp(72px, 9vw, 124px);">
+      <div data-dc-tpl="210" style="width: min(1080px, 100%); margin: 0px auto; opacity: 1; transform: translateY(0px);">
+        <h2 data-dc-tpl="211" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">節約アプリでも、普通の家計簿でもありません。</h2>
+        <div data-dc-tpl="212" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px;">
+          <div data-dc-tpl="213" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: clamp(22px, 3vw, 34px);">
+            <h3 data-dc-tpl="214" style="margin: 0px 0px 18px; font-size: 22px;">一般的な家計簿</h3>
+            <ul data-dc-tpl="215" style="margin: 0px; padding: 0px; list-style: none; display: grid; gap: 13px; color: var(--muted); line-height: 1.75;">
+              <li data-dc-tpl="216">いくら使ったかを見る</li>
+              <li data-dc-tpl="217">カテゴリで分ける</li>
+              <li data-dc-tpl="218">使いすぎを反省する</li>
+              <li data-dc-tpl="219">節約が目的になりやすい</li>
+            </ul>
+          </div>
+          <div data-dc-tpl="220" style="border: 1px solid var(--connect); border-radius: 10px; background: rgb(255, 250, 244); padding: clamp(22px, 3vw, 34px);">
+            <h3 data-dc-tpl="221" style="margin: 0px 0px 18px; font-size: 22px;">カチカン</h3>
+            <ul data-dc-tpl="222" style="margin: 0px; padding: 0px; list-style: none; display: grid; gap: 13px; color: rgb(77, 70, 61); line-height: 1.75; font-weight: 600;">
+              <li data-dc-tpl="223">大切なものにいくら使えたかを見る</li>
+              <li data-dc-tpl="224">価値観で眺める</li>
+              <li data-dc-tpl="225">納得感を確かめる</li>
+              <li data-dc-tpl="226">自分を知ることにつながる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="227" style="padding: 0px clamp(18px, 5vw, 72px) clamp(60px, 8vw, 100px);">
+      <div data-dc-tpl="228" style="width: min(880px, 100%); margin: 0px auto; text-align: center; padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 40px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+        <p data-dc-tpl="229" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.6; font-weight: 700;">
+          「いくら使ったか」ではなく、<br data-dc-tpl="230">「大切なものにいくら使えたか」を見る。
+        </p>
+      </div>
+    </section>
+
+    <section data-dc-tpl="231" id="how" style="padding: 0px clamp(18px, 5vw, 72px) clamp(72px, 9vw, 124px);">
+      <div data-dc-tpl="232" style="width: min(1080px, 100%); margin: 0px auto;">
+        <h2 data-dc-tpl="233" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">支出に、価値観と気持ちを添える。</h2>
+        <p data-dc-tpl="234" style="margin: 18px 0px 0px; max-width: 720px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">カチカンの記録は、金額だけで終わりません。そのお金がどんな価値観に近かったか、使ってみてどう感じたかを残します。</p>
+        <div data-dc-tpl="235" style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 16px; margin-top: 36px;">
+          <div data-dc-tpl="236" style="border-top: 3px solid var(--soil); padding-top: 16px;">
+            <span data-dc-tpl="237" style="color: var(--muted); font-size: 12px; font-weight: 900;">STEP 01</span>
+            <h3 data-dc-tpl="238" style="margin: 8px 0px; font-size: 20px;">記録する</h3>
+            <p data-dc-tpl="239" style="margin: 0px; color: var(--muted); line-height: 1.8;">一行入力、テンプレート、OCRで軽く記録。</p>
+          </div>
+          <div data-dc-tpl="240" style="border-top: 3px solid var(--space); padding-top: 16px;">
+            <span data-dc-tpl="241" style="color: var(--muted); font-size: 12px; font-weight: 900;">STEP 02</span>
+            <h3 data-dc-tpl="242" style="margin: 8px 0px; font-size: 20px;">価値観を選ぶ</h3>
+            <p data-dc-tpl="243" style="margin: 0px; color: var(--muted); line-height: 1.8;">土台、余白、学びなど、近い意味を選びます。</p>
+          </div>
+          <div data-dc-tpl="244" style="border-top: 3px solid var(--connect); padding-top: 16px;">
+            <span data-dc-tpl="245" style="color: var(--muted); font-size: 12px; font-weight: 900;">STEP 03</span>
+            <h3 data-dc-tpl="246" style="margin: 8px 0px; font-size: 20px;">気持ちを残す</h3>
+            <p data-dc-tpl="247" style="margin: 0px; color: var(--muted); line-height: 1.8;">よかった、まあまあ、違ったかも。感覚を残します。</p>
+          </div>
+          <div data-dc-tpl="248" style="border-top: 3px solid var(--spark); padding-top: 16px;">
+            <span data-dc-tpl="249" style="color: var(--muted); font-size: 12px; font-weight: 900;">STEP 04</span>
+            <h3 data-dc-tpl="250" style="margin: 8px 0px; font-size: 20px;">月末に眺める</h3>
+            <p data-dc-tpl="251" style="margin: 0px; color: var(--muted); line-height: 1.8;">大切なものにいくら使えたかが見えてきます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="252" id="values" style="padding: 0px clamp(18px, 5vw, 72px) clamp(72px, 9vw, 124px);">
+      <div data-dc-tpl="253" style="width: min(1080px, 100%); margin: 0px auto; opacity: 1; transform: translateY(0px);">
+        <h2 data-dc-tpl="254" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">7つの価値観で、お金の流れを見る。</h2>
+        <p data-dc-tpl="255" style="margin: 18px 0px 0px; max-width: 720px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">カテゴリではなく、意味で見る。食費も、カフェも、本も、旅行も、自分にとって何だったのかを残せます。あとから自分の言葉に変えることもできます。</p>
+        <div data-dc-tpl="256" style="display: grid; grid-template-columns: repeat(7, minmax(0px, 1fr)); gap: 12px; margin-top: 36px;">
+          <div data-dc-tpl="257" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="258" style="width: 16px; height: 16px; border-radius: 50%; background: var(--soil); display: block;"></span><strong data-dc-tpl="259" style="font-size: 18px;">土台</strong><p data-dc-tpl="260" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">暮らしを支え、生活を整える。</p></div>
+          <div data-dc-tpl="261" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="262" style="width: 16px; height: 16px; border-radius: 50%; background: var(--health); display: block;"></span><strong data-dc-tpl="263" style="font-size: 18px;">健康</strong><p data-dc-tpl="264" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">身体と心を大切にする。</p></div>
+          <div data-dc-tpl="265" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="266" style="width: 16px; height: 16px; border-radius: 50%; background: var(--space); display: block;"></span><strong data-dc-tpl="267" style="font-size: 18px;">余白</strong><p data-dc-tpl="268" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">休む、回復する、ひと息つく。</p></div>
+          <div data-dc-tpl="269" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="270" style="width: 16px; height: 16px; border-radius: 50%; background: var(--learn); display: block;"></span><strong data-dc-tpl="271" style="font-size: 18px;">学び</strong><p data-dc-tpl="272" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">知る、考える、育つ。</p></div>
+          <div data-dc-tpl="273" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="274" style="width: 16px; height: 16px; border-radius: 50%; background: var(--connect); display: block;"></span><strong data-dc-tpl="275" style="font-size: 18px;">つながり</strong><p data-dc-tpl="276" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">人との時間や関係を育てる。</p></div>
+          <div data-dc-tpl="277" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="278" style="width: 16px; height: 16px; border-radius: 50%; background: var(--experience); display: block;"></span><strong data-dc-tpl="279" style="font-size: 18px;">体験</strong><p data-dc-tpl="280" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">新しい時間や記憶をつくる。</p></div>
+          <div data-dc-tpl="281" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: grid; gap: 12px; min-height: 150px;"><span data-dc-tpl="282" style="width: 16px; height: 16px; border-radius: 50%; background: var(--spark); display: block;"></span><strong data-dc-tpl="283" style="font-size: 18px;">ときめき</strong><p data-dc-tpl="284" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.7;">好き、美しさ、気分が上がる。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="285" id="review" style="padding: clamp(72px, 9vw, 124px) clamp(18px, 5vw, 72px);">
+      <div data-dc-tpl="286" style="width: min(1080px, 100%); margin: 0px auto;">
+        <h2 data-dc-tpl="287" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">月末に、「大切にできたもの」が見える。</h2>
+        <p data-dc-tpl="288" style="margin: 18px 0px 0px; max-width: 720px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">円グラフ、月の名前、前月比較、月末レター。数字を反省するのではなく、自分のお金の置き方を眺めます。</p>
+        <div data-dc-tpl="289" style="display: grid; grid-template-columns: minmax(0px, 0.9fr) minmax(300px, 1.1fr); gap: 56px; align-items: center; margin-top: 38px; opacity: 1; transform: translateY(0px);">
+          <div data-dc-tpl="290" style="border: 1px solid var(--line); border-radius: 10px; background: rgb(255, 253, 248); padding: clamp(22px, 4vw, 38px); box-shadow: rgba(43, 35, 28, 0.1) 0px 20px 50px; line-height: 1.95; color: rgb(77, 71, 64); font-size: clamp(16px, 1.3vw, 18px);">
+            今月は「余白」がいちばん濃い月でした。忙しさの中でも、少し立ち止まる時間にお金を置いていたようです。前月より支出は増えましたが、その多くは自分を回復させるためのものでした。来月は、どんな価値観にお金を置きたいですか。
+          </div>
+          <div data-dc-tpl="291" style="width: 300px; margin: 0px auto; border-radius: 34px; border: 9px solid rgb(38, 35, 31); background: var(--paper); box-shadow: rgba(43, 35, 28, 0.16) 0px 22px 50px; overflow: hidden; transform: rotate(-1deg);">
+            <div data-dc-tpl="292" style="padding: 18px; min-height: 420px;">
+              <div data-dc-tpl="293" style="display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 800;"><span data-dc-tpl="294">月末レビュー</span><span data-dc-tpl="295">2026年7月</span></div>
+              <div data-dc-tpl="296" style="margin-top: 14px; font-size: 19px; font-weight: 900; line-height: 1.4;">7月は「余白」がいちばん濃い月でした。</div>
+              <div data-dc-tpl="297" style="margin: 18px auto; width: 176px; aspect-ratio: 1 / 1; border-radius: 50%; background: conic-gradient(var(--space) 0deg 112deg, var(--soil) 112deg 198deg, var(--learn) 198deg 256deg, var(--connect) 256deg 360deg); box-shadow: rgba(60, 50, 42, 0.18) 0px 18px 40px; display: grid; place-items: center;">
+                <div data-dc-tpl="298" style="width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); display: grid; place-items: center; text-align: center;">
+                  <div data-dc-tpl="299"><div data-dc-tpl="300" style="color: var(--muted); font-size: 11px; font-weight: 800;">月の名前</div><div data-dc-tpl="301" style="font-size: 15px; font-weight: 900; margin-top: 3px;">ひと息ついた月</div></div>
+                </div>
+              </div>
+              <div data-dc-tpl="302" style="display: grid; gap: 8px;">
+                <div data-dc-tpl="303" style="display: grid; grid-template-columns: 64px 1fr 32px; gap: 8px; align-items: center; font-size: 12px;"><span data-dc-tpl="304" style="font-weight: 800;">余白</span><div data-dc-tpl="305" style="height: 7px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="306" style="width: 31%; height: 100%; border-radius: 999px; background: var(--space);"></div></div><span data-dc-tpl="307" style="color: var(--muted); text-align: right;">31%</span></div>
+                <div data-dc-tpl="308" style="display: grid; grid-template-columns: 64px 1fr 32px; gap: 8px; align-items: center; font-size: 12px;"><span data-dc-tpl="309" style="font-weight: 800;">土台</span><div data-dc-tpl="310" style="height: 7px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="311" style="width: 24%; height: 100%; border-radius: 999px; background: var(--soil);"></div></div><span data-dc-tpl="312" style="color: var(--muted); text-align: right;">24%</span></div>
+                <div data-dc-tpl="313" style="display: grid; grid-template-columns: 64px 1fr 32px; gap: 8px; align-items: center; font-size: 12px;"><span data-dc-tpl="314" style="font-weight: 800;">学び</span><div data-dc-tpl="315" style="height: 7px; border-radius: 999px; background: rgb(230, 223, 212);"><div data-dc-tpl="316" style="width: 16%; height: 100%; border-radius: 999px; background: var(--learn);"></div></div><span data-dc-tpl="317" style="color: var(--muted); text-align: right;">16%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="318" id="features" style="padding: 0px clamp(18px, 5vw, 72px) clamp(72px, 9vw, 124px);">
+      <div data-dc-tpl="319" style="width: min(1080px, 100%); margin: 0px auto;">
+        <h2 data-dc-tpl="320" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.4; font-weight: 800;">続けるために、入力は軽く。</h2>
+        <p data-dc-tpl="321" style="margin: 18px 0px 0px; max-width: 720px; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.95;">気持ちよく続けるには、記録が重くないことも大切です。</p>
+        <div data-dc-tpl="322" style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 14px; margin-top: 36px;">
+          <div data-dc-tpl="323" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="324" style="display: block; margin-bottom: 8px;">一行入力</strong><p data-dc-tpl="325" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">カフェ 780 余白 よかった、で記録。</p></div>
+          <div data-dc-tpl="326" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="327" style="display: block; margin-bottom: 8px;">レシートOCR</strong><p data-dc-tpl="328" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">店名、日付、金額を読み取り候補化。</p></div>
+          <div data-dc-tpl="329" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="330" style="display: block; margin-bottom: 8px;">テンプレート</strong><p data-dc-tpl="331" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">よく使う支出をワンタップ入力。</p></div>
+          <div data-dc-tpl="332" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="333" style="display: block; margin-bottom: 8px;">月別レビュー</strong><p data-dc-tpl="334" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">過去月もさかのぼって見返せます。</p></div>
+          <div data-dc-tpl="335" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="336" style="display: block; margin-bottom: 8px;">検索</strong><p data-dc-tpl="337" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">言葉、価値観、気持ちで探せます。</p></div>
+          <div data-dc-tpl="338" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="339" style="display: block; margin-bottom: 8px;">ダークモード</strong><p data-dc-tpl="340" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">夜にも静かに見返せる色合い。</p></div>
+          <div data-dc-tpl="341" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="342" style="display: block; margin-bottom: 8px;">価値観カスタム</strong><p data-dc-tpl="343" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">自分の言葉に育てられます。</p></div>
+          <div data-dc-tpl="344" style="border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.76); padding: 18px; min-height: 124px;"><strong data-dc-tpl="345" style="display: block; margin-bottom: 8px;">入力途中保存</strong><p data-dc-tpl="346" style="margin: 0px; color: var(--muted); line-height: 1.7; font-size: 14px;">途中で離れても、続きから。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="347" id="faq" style="padding: 0px clamp(18px, 5vw, 72px) clamp(72px, 9vw, 124px);">
+      <div data-dc-tpl="348" style="width: min(760px, 100%); margin: 0px auto;">
+        <h2 data-dc-tpl="349" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; font-weight: 800; text-align: center;">よくある質問</h2>
+        <div data-dc-tpl="350" style="display: grid; gap: 10px; margin-top: 32px;">
+          <details data-dc-tpl="351" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px;">
+            <summary data-dc-tpl="352" style="cursor: pointer; font-weight: 800; font-size: 15px;">記録したデータはどこに保存されますか？</summary>
+            <p data-dc-tpl="353" style="margin: 12px 0px 0px; color: var(--muted); line-height: 1.8; font-size: 14px;">お使いの端末内に保存され、外部に公開されることはありません。安心して、正直な気持ちを残せます。</p>
+          </details>
+          <details data-dc-tpl="354" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px;">
+            <summary data-dc-tpl="355" style="cursor: pointer; font-weight: 800; font-size: 15px;">利用料金はかかりますか？</summary>
+            <p data-dc-tpl="356" style="margin: 12px 0px 0px; color: var(--muted); line-height: 1.8; font-size: 14px;">先行登録は無料です。正式リリース時の内容は、登録者の方に他のどなたよりも先にお知らせします。</p>
+          </details>
+          <details data-dc-tpl="357" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px;">
+            <summary data-dc-tpl="358" style="cursor: pointer; font-weight: 800; font-size: 15px;">リリース時期はいつ頃ですか？</summary>
+            <p data-dc-tpl="359" style="margin: 12px 0px 0px; color: var(--muted); line-height: 1.8; font-size: 14px;">現在開発を進めています。準備が整い次第、先行登録いただいた方から順にご案内します。</p>
+          </details>
+          <details data-dc-tpl="360" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px;">
+            <summary data-dc-tpl="361" style="cursor: pointer; font-weight: 800; font-size: 15px;">家計簿アプリを続けたことがなくても使えますか？</summary>
+            <p data-dc-tpl="362" style="margin: 12px 0px 0px; color: var(--muted); line-height: 1.8; font-size: 14px;">一行入力とテンプレートで、気軽に始められます。細かく記録することよりも、続けやすさを大切にしています。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section data-dc-tpl="363" id="waitlist" style="padding: clamp(80px, 10vw, 140px) clamp(18px, 5vw, 72px); text-align: center; background: radial-gradient(circle at 52% 0%, rgba(207, 127, 147, 0.16), transparent 32%), linear-gradient(rgb(247, 241, 232), rgb(251, 250, 247));">
+      <div data-dc-tpl="364" style="width: min(760px, 100%); margin: 0px auto; opacity: 1; transform: translateY(0px);">
+        <h2 data-dc-tpl="365" style="margin: 0px; font-family: &quot;Shippori Mincho&quot;, serif; font-size: clamp(28px, 4vw, 44px); line-height: 1.4; font-weight: 800;">お金の使い方から、<br data-dc-tpl="366">自分の大切にしたいものを知る。</h2>
+        <p data-dc-tpl="367" style="margin: 18px auto 0px; max-width: 560px; color: var(--muted); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.9;">全く新しい家計簿アプリ、カチカン。リリースに先立ち、いちばんにお知らせします。</p>
+
+        
+          <form data-dc-tpl="369" style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <input data-dc-tpl="370" type="email" required="" placeholder="メールアドレス" value="" style="min-height: 52px; min-width: 260px; border-radius: 10px; border: 1px solid var(--line); padding: 0px 18px; font-size: 15px; background: rgb(255, 255, 255); color: var(--ink);">
+            <button data-dc-tpl="371" type="submit" style="min-height: 52px; border-radius: 10px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: var(--ink); color: rgb(255, 255, 255); font-weight: 900; font-size: 15px; padding: 0px 26px; cursor: pointer;">無料で事前登録する</button>
+          </form>
+          <div data-dc-tpl="372" style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; font-weight: 700;">
+            <span data-dc-tpl="373">登録無料</span><span data-dc-tpl="374">・</span><span data-dc-tpl="375">いつでも解除できます</span><span data-dc-tpl="376">・</span><span data-dc-tpl="377">案内以外に使用しません</span>
+          </div>
+        
+
+        
+      </div>
+    </section>
+
+  </main>
+
+  <footer data-dc-tpl="382" style="padding: 48px clamp(18px, 5vw, 72px) 36px; border-top: 1px solid var(--line); background: var(--paper);">
+    <div data-dc-tpl="383" style="width: min(1080px, 100%); margin: 0px auto; display: grid; gap: 28px;">
+      <div data-dc-tpl="384" style="display: grid; grid-template-columns: 1.3fr 0.8fr 1fr 1fr; gap: 28px;">
+        <div data-dc-tpl="385" style="display: grid; gap: 10px; max-width: 320px;">
+          <div data-dc-tpl="386" style="display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 15px;">
+            <svg data-dc-tpl="387" viewBox="0 0 40 40" width="24" height="24">
+              <circle data-dc-tpl="388" cx="20" cy="9" r="5.5" fill="var(--soil)"></circle>
+              <circle data-dc-tpl="389" cx="28.6" cy="13.1" r="4.5" fill="var(--health)"></circle>
+              <circle data-dc-tpl="390" cx="30.7" cy="22.5" r="5" fill="var(--space)"></circle>
+              <circle data-dc-tpl="391" cx="24.8" cy="29.9" r="4" fill="var(--learn)"></circle>
+              <circle data-dc-tpl="392" cx="15.2" cy="29.9" r="5.5" fill="var(--connect)"></circle>
+              <circle data-dc-tpl="393" cx="9.3" cy="22.5" r="4.5" fill="var(--experience)"></circle>
+              <circle data-dc-tpl="394" cx="11.4" cy="13.1" r="4" fill="var(--spark)"></circle>
+            </svg>
+            カチカン
+          </div>
+          <p data-dc-tpl="395" style="margin: 0px; color: var(--muted); font-size: 13px; line-height: 1.8;">全く新しい「マインドフル家計簿：カチカン」。お金を管理するのではなく、お金の置き方を眺める。</p>
+          <p data-dc-tpl="396" style="margin: 6px 0px 0px; color: var(--muted); font-size: 12px;">Produced by カチカン開発チーム</p>
+        </div>
+        <div data-dc-tpl="397" style="display: grid; gap: 8px; align-content: start;">
+          <span data-dc-tpl="398" style="color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">サイト内リンク</span>
+          <a data-dc-tpl="399" href="#why" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">悩み</a>
+          <a data-dc-tpl="400" href="#how" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">使い方</a>
+          <a data-dc-tpl="401" href="#values" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">価値観</a>
+          <a data-dc-tpl="402" href="#review" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">月末レビュー</a>
+        </div>
+        <div data-dc-tpl="403" style="display: grid; gap: 8px; align-content: start;">
+          <span data-dc-tpl="404" style="color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">運営情報</span>
+          <a data-dc-tpl="405" href="privacy.html" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">プライバシーポリシー</a>
+          <a data-dc-tpl="406" href="tokushoho.html" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">特定商取引法に基づく表記</a>
+          <a data-dc-tpl="407" href="#showcase" style="color: var(--ink); font-size: 13.5px; text-decoration: none;">画面イメージを見る</a>
+        </div>
+        <div data-dc-tpl="408" style="display: grid; gap: 10px; align-content: start;">
+          <span data-dc-tpl="409" style="color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.06em;">近日公開・事前登録受付中</span>
+          <a data-dc-tpl="410" href="#waitlist" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0px 18px; border-radius: 9px; background: var(--ink); color: rgb(255, 255, 255); font-weight: 800; font-size: 13.5px; text-decoration: none;">無料で事前登録する</a>
+        </div>
+      </div>
+      <div data-dc-tpl="411" style="border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 12px;">© 2026 カチカン. All rights reserved.</div>
+    </div>
+  </footer></div></div></div>
+<script>
+(function(){
+  var header = document.querySelector("header");
+  window.addEventListener("scroll", function(){
+    if (!header) return;
+    header.style.boxShadow = window.scrollY > 40 ? "0 1px 0 rgba(0,0,0,.06)" : "none";
+  }, { passive: true });
+
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if (revealEls.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) entry.target.classList.add("is-revealed");
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var form = document.querySelector("form");
+  if (form) {
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var input = form.querySelector("input[type=email]");
+      var email = (input && input.value) || "";
+      if (!email.includes("@") || !email.includes(".")) return;
+      form.innerHTML = "<p style=\"font-weight:700;\">ご登録ありがとうございます。近日公開時にお知らせします。</p>";
+    });
+  }
+})();
+</script>
+
+
+</body></html>
