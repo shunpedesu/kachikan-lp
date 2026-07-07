@@ -52,11 +52,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="カチカン｜全く新しい家計簿アプリ">
 <meta property="og:description" content="本当に大事なのは「いくら使ったか」ではなく「大切なものにいくら使えたか」。カチカンは、支出を価値観と気持ちで眺める、全く新しい家計簿アプリです。">
-<meta property="og:image" content="ogp-image.png">
+<meta property="og:image" content="https://kachikan-lp-deploy.vercel.app/ogp-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="カチカン｜全く新しい家計簿アプリ">
 <meta name="twitter:description" content="本当に大事なのは「いくら使ったか」ではなく「大切なものにいくら使えたか」。カチカンは、支出を価値観と気持ちで眺める、全く新しい家計簿アプリです。">
-<meta name="twitter:image" content="ogp-image.png">
+<meta name="twitter:image" content="https://kachikan-lp-deploy.vercel.app/ogp-image.png">
 
 <style>x-dc{display:none!important}</style><style id="__dc-atomics">.fx{display:flex}.col{display:flex;flex-direction:column}.grid{display:grid}.ac{align-items:center}.jc{justify-content:center}.jb{justify-content:space-between}.f1{flex:1}.noshrink{flex-shrink:0}.wrap{flex-wrap:wrap}.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}.fw8{font-weight:800}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}.fs14{font-size:14px}.fs15{font-size:15px}.fs16{font-size:16px}.fs20{font-size:20px}.fs22{font-size:22px}.upper{text-transform:uppercase}.tc{text-align:center}.nowrap{white-space:nowrap}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}.m0{margin:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.posrel{position:relative}.posabs{position:absolute}.round{border-radius:50%}.ohide{overflow:hidden}.bbox{box-sizing:border-box}.pointer{cursor:pointer}.w100{width:100%}.b0{border:none}</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com/" data-dc-tpl="1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"><style data-dc-tpl="3">
     @keyframes kkFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
@@ -445,8 +445,8 @@ img,svg{max-width:100%}
         <p data-dc-tpl="367" style="margin: 18px auto 0px; max-width: 560px; color: var(--muted); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.9;">全く新しい家計簿アプリ、カチカン。リリースに先立ち、いちばんにお知らせします。</p>
 
         
-          <form data-dc-tpl="369" style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-            <input data-dc-tpl="370" type="email" required="" placeholder="メールアドレス" value="" style="min-height: 52px; min-width: 260px; border-radius: 10px; border: 1px solid var(--line); padding: 0px 18px; font-size: 15px; background: rgb(255, 255, 255); color: var(--ink);">
+          <form data-dc-tpl="369" action="https://formspree.io/f/mgojqnwn" method="POST" style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <input data-dc-tpl="370" type="email" name="email" required="" placeholder="メールアドレス" value="" style="min-height: 52px; min-width: 260px; border-radius: 10px; border: 1px solid var(--line); padding: 0px 18px; font-size: 15px; background: rgb(255, 255, 255); color: var(--ink);">
             <button data-dc-tpl="371" type="submit" style="min-height: 52px; border-radius: 10px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: var(--ink); color: rgb(255, 255, 255); font-weight: 900; font-size: 15px; padding: 0px 26px; cursor: pointer;">無料で事前登録する</button>
           </form>
           <div data-dc-tpl="372" style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; font-weight: 700;">
@@ -525,7 +525,23 @@ img,svg{max-width:100%}
       var input = form.querySelector("input[type=email]");
       var email = (input && input.value) || "";
       if (!email.includes("@") || !email.includes(".")) return;
-      form.innerHTML = "<p style=\"font-weight:700;\">ご登録ありがとうございます。近日公開時にお知らせします。</p>";
+      var submitBtn = form.querySelector("button[type=submit]");
+      if (submitBtn) submitBtn.disabled = true;
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      }).then(function(res){
+        if (res.ok) {
+          form.innerHTML = "<p style=\"font-weight:700;\">ご登録ありがとうございます。近日公開時にお知らせします。</p>";
+        } else {
+          if (submitBtn) submitBtn.disabled = false;
+          form.insertAdjacentHTML("beforeend", "<p style=\"width:100%;color:#b00020;font-size:13px;margin:8px 0 0;\">送信に失敗しました。時間をおいて再度お試しください。</p>");
+        }
+      }).catch(function(){
+        if (submitBtn) submitBtn.disabled = false;
+        form.insertAdjacentHTML("beforeend", "<p style=\"width:100%;color:#b00020;font-size:13px;margin:8px 0 0;\">送信に失敗しました。時間をおいて再度お試しください。</p>");
+      });
     });
   }
 })();
